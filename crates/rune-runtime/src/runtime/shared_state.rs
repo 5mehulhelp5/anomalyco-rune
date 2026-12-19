@@ -532,6 +532,7 @@ impl<S: 'static> SharedRuntime<S> {
                 hooks,
                 state_mutated: Some(&mut mutated),
             };
+            let _wd_phase = crate::runtime::watchdog::enter_phase(crate::runtime::watchdog::UiPhase::Update);
             let (mut one, stall) = core.begin_update(&app);
             if core.panic_recovery_enabled() {
                 let _loc = crate::runtime::panic_recovery::LocationScopeGuard::enter(
